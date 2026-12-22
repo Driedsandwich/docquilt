@@ -20,7 +20,7 @@ export class AssistantMount {
       attachCitations(engine, present);
       const needsKey = !engine.byokKey || engine.byokKey === "demo";
       status.textContent = needsKey
-        ? "Add your provider key in AI model settings to start the conversation."
+        ? "Add your provider key in AI model settings to start the conversation. Use a model that can call tools: gpt-5.5 worked here. OpenAI refuses gpt-6-luna and gpt-5.6-luna at their default settings."
         : "The conversation is ready.";
       const greeting = document.querySelector("#ns-msgs .ns-msg.bot");
       if (greeting && !needsKey) greeting.textContent = AssistantMount.GREETING;
