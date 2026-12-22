@@ -1,0 +1,87 @@
+{
+  "mark": "MCP",
+  "document": "Model Context Protocol specification 2026-07-28",
+  "version": "2026-07-28",
+  "commit": "a9a45238191648195b4ebff61afe88d9dfdc0a8b",
+  "attribution": "modelcontextprotocol/modelcontextprotocol",
+  "license": "Apache-2.0 (some older contributions MIT)",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "copiedAt": "2026-12-03",
+  "pages": {
+    "transports": {
+      "title": "Transports",
+      "file": "mcp_2026-07-28_transports-index.mdx",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
+    },
+    "http": {
+      "title": "Streamable HTTP",
+      "file": "mcp_2026-07-28_streamable-http.mdx",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http"
+    }
+  },
+  "sections": [
+    {
+      "id": "mcp-transport-messages",
+      "title": "Messages",
+      "page": "transports",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports#messages",
+      "keywords": "json-rpc utf-8 messages encoding",
+      "excerpt": "MCP uses JSON-RPC to encode messages. JSON-RPC messages **MUST** be UTF-8\nencoded.",
+      "sha256": "2ca41a9a931a4caf6988a7682f667b341e5f4fa33fb2c30a11c4ccadb0d9298a"
+    },
+    {
+      "id": "mcp-transport-metadata",
+      "title": "Request Metadata",
+      "page": "transports",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports#request-metadata",
+      "keywords": "mcp metadata version capabilities headers body",
+      "excerpt": "All protocol metadata travels in the message body: every request carries its\nprotocol version and client capabilities in\n[`_meta.io.modelcontextprotocol/*`](/specification/2026-07-28/basic/index#_meta)\nfields.",
+      "sha256": "2b5b3a0e9dad5b6af57fdb08e262d8f8eef91f262b12d3929dd3a0fe57fdd897"
+    },
+    {
+      "id": "mcp-origin",
+      "title": "Security & Endpoint",
+      "page": "http",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#security-&-endpoint",
+      "keywords": "mcp endpoint streamable http origin caller validation forbidden 403",
+      "excerpt": "Servers **MUST** validate the `Origin` header on all incoming connections\n   to prevent DNS rebinding attacks.\n   - If the `Origin` header is present and invalid, servers **MUST** respond\n     with HTTP 403 Forbidden.",
+      "sha256": "d823c449d2f7a4cae0c0bb4428b29161464b1f978cfcb4eeaed26460fc692d48"
+    },
+    {
+      "id": "mcp-post",
+      "title": "Sending Messages",
+      "page": "http",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#sending-messages",
+      "keywords": "mcp preflight post accept json-rpc streamable http endpoint",
+      "excerpt": "Every JSON-RPC message sent from the client **MUST** be a new HTTP POST\nrequest to the MCP endpoint.\n\n1. The client **MUST** use HTTP POST to send JSON-RPC messages.\n2. The client **MUST** include an `Accept` header listing both\n   `application/json` and `text/event-stream` as supported content types.",
+      "sha256": "8a3ee382dbce036b45083dc0f0a19a700bbecdcdfddd61da1be28b7154df639b"
+    },
+    {
+      "id": "mcp-version",
+      "title": "Protocol Version Header",
+      "page": "http",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#protocol-version-header",
+      "keywords": "mcp-protocol-version mcp version headers post",
+      "excerpt": "Every POST request to the MCP endpoint **MUST** include an\n`MCP-Protocol-Version` header.",
+      "sha256": "ae88a5eb15e00ebde773fa4371faffebad0763e7a90b7dcfac1acdd0203211ce"
+    },
+    {
+      "id": "mcp-standard-headers",
+      "title": "Standard Request Headers",
+      "page": "http",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#standard-request-headers",
+      "keywords": "mcp-method mcp-name standard request headers tools/call",
+      "excerpt": "| Header Name  | Source Field                  | Required For                                           |\n| ------------ | ----------------------------- | ------------------------------------------------------ |\n| `Mcp-Method` | `method`                      | All requests                                           |\n| `Mcp-Name`   | `params.name` or `params.uri` | `tools/call`, `resources/read`, `prompts/get` requests |\n\nThese headers are **REQUIRED** for compliance.\n\nIf the `Mcp-Name` source value cannot be safely represented as a plain ASCII\nheader value, clients **MUST** encode it using the Base64 sentinel format\ndescribed in [Value Encoding](#value-encoding).",
+      "sha256": "ec13ef519f7496698eef49d96838896fef5420979dcfb17e0bd22196df9cfe9e"
+    },
+    {
+      "id": "mcp-case",
+      "title": "Case Sensitivity",
+      "page": "http",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#case-sensitivity",
+      "keywords": "mcp header case sensitivity",
+      "excerpt": "Header names (called \"field names\" in\n[RFC 9110][rfc9110-names])\nare case-insensitive. Clients and servers **MUST** use case-insensitive\ncomparisons for header names. Header _values_ (such as method names) are\ncase-sensitive.",
+      "sha256": "0b6bb894d3d2b81811fc68cc995c28aa4bd1ec412af7499926dc087c907763d3"
+    }
+  ]
+}

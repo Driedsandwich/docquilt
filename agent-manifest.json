@@ -1,0 +1,78 @@
+{
+  "brand": "DocQuilt",
+  "networks": [
+    {
+      "name": "docquilt",
+      "front_man": "docquilt",
+      "hocon": "./docquilt.network.json",
+      "description": "Find and cite excerpts from copies of three public documents. The documents come from three different sources, and this site's publisher hosts the copies.",
+      "sample_queries": [
+        "A partner network runs in my visitor's browser. What does my MCP endpoint need so that the partner can call it?",
+        "Which origin should my server allow when a partner network runs in a visitor's browser?",
+        "How does a browser preflight fit into a call to my MCP endpoint?",
+        "Can you configure my production MCP server?"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The model has no direct peer tools. Page-owned peer calls use configured destinations, consent and a required inspection."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "docquilt",
+    "front_man": "docquilt",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#51318B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "docquilt",
+        "front_man": "docquilt",
+        "aliases": [
+          "docquilt"
+        ],
+        "url": "docquilt"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "ask_question",
+      "open_section",
+      "copy_template",
+      "show_ledger",
+      "show_call_path"
+    ]
+  }
+}
