@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentic_web_spec_copy",
+  "front_man": "agentic_web_spec_copy",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentic_web_spec_copy",
+      "front_man": "agentic_web_spec_copy",
+      "aliases": [
+        "agentic_web_spec_copy"
+      ],
+      "url": "agentic_web_spec_copy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

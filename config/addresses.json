@@ -1,0 +1,37 @@
+{
+  "active": "public",
+  "site": {
+    "brand": "DocQuilt",
+    "network": "docquilt",
+    "public": "https://driedsandwich.github.io/docquilt/"
+  },
+  "copiesBase": "https://docquilt-copies.vercel.app/",
+  "copies": {
+    "agentic-web-spec": {
+      "brand": "Agentic Web specification excerpt copy",
+      "network": "agentic_web_spec_copy"
+    },
+    "mcp-transports": {
+      "brand": "MCP Transports excerpt copy",
+      "network": "mcp_transports_copy"
+    },
+    "mdn-cors": {
+      "brand": "CORS guide excerpt copy",
+      "network": "cors_guide_copy"
+    }
+  },
+  "peers": {
+    "preflight": {
+      "brand": "Peer Preflight",
+      "url": "https://driedsandwich.github.io/peer-preflight-lab/app/preflight"
+    },
+    "translation": {
+      "brand": "Lingo Bridge",
+      "url": "https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge"
+    }
+  },
+  "local": {
+    "site": "http://127.0.0.1:8080/",
+    "copies": "http://localhost:8081/"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "cors_guide_copy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "mark": "MDN",
+  "document": "Cross-Origin Resource Sharing (CORS)",
+  "version": "Pinned MDN content revision",
+  "commit": "7a7d0af85d7ae05b27fff6f5903dfae9fd0a1c51",
+  "attribution": "Mozilla Contributors",
+  "license": "CC-BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "copiedAt": "2026-12-03",
+  "pages": {
+    "cors": {
+      "title": "Cross-Origin Resource Sharing (CORS)",
+      "file": "mdn_http_guides_cors.md",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    }
+  },
+  "sections": [
+    {
+      "id": "cors-preflight",
+      "title": "Preflighted requests",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#preflighted_requests",
+      "keywords": "cors preflight options request",
+      "excerpt": "Unlike [_simple requests_](#simple_requests), for \"preflighted\" requests the browser first sends an HTTP request using the {{HTTPMethod(\"OPTIONS\")}} method to the resource on the other origin, in order to determine if the actual request is safe to send.",
+      "sha256": "a1668d37ecd6ca10687f8cbb685f7ba3a875f426f5b0fccc68905856689f3e78"
+    },
+    {
+      "id": "cors-credentials",
+      "title": "Requests with credentials",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#requests_with_credentials",
+      "keywords": "cors credentials cookies third-party cross-origin",
+      "excerpt": "When making credentialed requests to a different domain, third-party cookie policies will still apply. The policy is always enforced regardless of any setup on the server and the client as described in this chapter.",
+      "sha256": "5d34c141d3c80819ab6b3263dd79d60e1832dba6f0ab55a299b05bcbacd62e34"
+    },
+    {
+      "id": "cors-preflight-credentials",
+      "title": "Preflight requests and credentials",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#preflight_requests_and_credentials",
+      "keywords": "cors preflight credentials allow",
+      "excerpt": "CORS-preflight requests must never include credentials. The _response_ to a preflight request must specify `Access-Control-Allow-Credentials: true` to indicate that the actual request can be made with credentials.",
+      "sha256": "7de4f6422e754bea2d0549b37b48978f32df2d3e6baafec0fc767aaf69fefa83"
+    },
+    {
+      "id": "cors-wildcard",
+      "title": "Credentialed requests and wildcards",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#credentialed_requests_and_wildcards",
+      "keywords": "cors credentials wildcard cookies access-control-allow-origin",
+      "excerpt": "If a request includes a credential (most commonly a `Cookie` header) and the response includes an `Access-Control-Allow-Origin: *` header (that is, with the wildcard), the browser will block access to the response, and report a CORS error in the devtools console.",
+      "sha256": "f95c56784d674c9a5cfdf498697011180b95a4d9008f13fce2a95a1ee2c1722a"
+    },
+    {
+      "id": "cors-allow-origin",
+      "title": "Access-Control-Allow-Origin",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#access-control-allow-origin",
+      "keywords": "cors caller origin allow wildcard credentials header",
+      "excerpt": "`Access-Control-Allow-Origin` specifies either a single origin which tells browsers to allow that origin to access the resource; or else \u2014 for requests **without** credentials \u2014 the `*` wildcard tells browsers to allow any origin to access the resource.",
+      "sha256": "42c667b895394cf695866848857c202d9cd9e78a8c16de9ac567527f023f11ae"
+    },
+    {
+      "id": "cors-expose-headers",
+      "title": "Access-Control-Expose-Headers",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#access-control-expose-headers",
+      "keywords": "cors expose response headers javascript",
+      "excerpt": "The {{HTTPHeader(\"Access-Control-Expose-Headers\")}} header adds the specified headers to the allowlist that JavaScript (such as {{domxref(\"Response.headers\")}}) in browsers is allowed to access.",
+      "sha256": "0604385e8927ad43c3e3382e3d8724bb4b3754c4da3a164f04e73779fdd727b7"
+    },
+    {
+      "id": "cors-allow-headers",
+      "title": "Access-Control-Allow-Headers",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#access-control-allow-headers",
+      "keywords": "cors allow request headers preflight options",
+      "excerpt": "The {{HTTPHeader(\"Access-Control-Allow-Headers\")}} header is used in response to a {{Glossary(\"preflight request\")}} to indicate which HTTP headers can be used when making the actual request.",
+      "sha256": "21e86aa1d8bad440ade0fe0808ffb9fb566b7c452db1cc18b978a433fedf33fd"
+    },
+    {
+      "id": "cors-origin",
+      "title": "Origin",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#origin",
+      "keywords": "cors origin request caller header",
+      "excerpt": "The origin is a URL indicating the server from which the request is initiated. It does not include any path information, only the server name.",
+      "sha256": "557030925aa20c16ef45353272e920c470449ba9384829cf2a4d22a3de6dfc6f"
+    },
+    {
+      "id": "cors-request-headers",
+      "title": "Access-Control-Request-Headers",
+      "page": "cors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#access-control-request-headers",
+      "keywords": "cors request headers preflight options",
+      "excerpt": "The {{HTTPHeader(\"Access-Control-Request-Headers\")}} header is used when issuing a preflight request to let the server know what HTTP headers will be used when the actual request is made (for example, by passing them as the [`headers`](/en-US/docs/Web/API/RequestInit#headers) option).",
+      "sha256": "51f6dab4c871594c98cf1de6f372811ce2b8ef9e65452fcebb1231103c42e459"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; frame-src 'self'; img-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>DocQuilt</title>
+  <link rel="stylesheet" href="./palettes/palette_Shelf_Marks.css">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1 id="site-name">DocQuilt</h1>
+      <p>One question across three source documents (Agentic Web spec, MCP spec and MDN's CORS guide), with a source and license on each quotation.</p>
+    </header>
+
+    <section class="ask-area" aria-label="Ask a documentation question">
+      <form id="question-form">
+        <label for="question"><strong>Your question</strong></label>
+        <div class="ask-row">
+          <textarea id="question" rows="1" required autocomplete="off" spellcheck="true"></textarea>
+          <button id="ask-button" class="ask-button" type="submit">Ask</button>
+        </div>
+        <div class="ask-options">
+          <details id="question-picker" class="question-picker">
+            <summary>Try a sample question <span class="chevron" aria-hidden="true"></span></summary>
+            <ul id="question-options" class="question-options" aria-label="Sample questions"></ul>
+          </details>
+          <label class="live-option"><input id="live" type="checkbox" autocomplete="off"> <span>Try live copy reads with consent</span> <span class="live-hint">With consent, Peer Preflight checks each matching copy. Copies rated Pass or Caution get a section ID or the matching words.</span></label>
+          <details class="sent-note">
+            <summary>What do live reads send?</summary>
+            <p>Each step asks first. Peer Preflight receives a copy's address and a random request ID. A copy rated Pass or Caution then receives one section ID for a sample question, or for your own question only the words found in that copy's vocabulary, plus its own random request ID. A copy with no matching word is not contacted.</p>
+          </details>
+        </div>
+        <p class="demo-note">Ask runs without a model, costs nothing and searches data bundled in this page. Without live reads, your question stays in this browser.</p>
+      </form>
+      <noscript><p>Enable JavaScript to search the copied sections.</p></noscript>
+    </section>
+
+    <section class="panel answer" aria-labelledby="answer-title">
+      <header class="panel-header">
+        <h2 id="answer-title">Answer</h2>
+        <p id="answer-label" class="section-note"></p>
+        <p id="ask-status" class="status" role="status"></p>
+      </header>
+      <p id="answer-empty" class="empty-answer"><strong>Start here:</strong> press Ask to run the question in the box. Your answer and its sources will appear here.</p>
+      <ol id="answer-rows" class="answer-rows" hidden></ol>
+      <nav id="answer-links" class="answer-links" aria-label="Jump to" hidden>
+        <a id="path-summary" href="#path-title"></a>
+        <a href="#template-title">Add your docs as a network</a>
+        <a href="#assistant-heading">Ask a follow-up</a>
+      </nav>
+    </section>
+
+    <section id="path-panel" class="panel path" aria-labelledby="path-title">
+      <header class="panel-header"><h2 id="path-title">Call path</h2></header>
+      <p id="path-preview" class="path-preview">Question → Agentic Web spec → MCP spec → MDN CORS guide</p>
+      <ol id="call-path" class="call-path" hidden>
+        <li id="path-start" class="path-step"><div class="path-card path-start"><h3>Your question</h3></div></li>
+      </ol>
+    </section>
+
+    <section id="translate-panel" class="panel translate" aria-labelledby="translate-title" hidden>
+      <header class="panel-header">
+        <h2 id="translate-title">Translate the quotations</h2>
+        <p class="section-note">Optional. It needs a model and key chosen in AI model settings, in the Conversation section below. Ask needs neither.</p>
+      </header>
+      <form id="translation-form" class="translation-form">
+        <label for="language">Language for translation</label>
+        <input id="language" type="text" maxlength="40" required autocomplete="off" placeholder="Enter a language name">
+        <button id="translate-button" class="secondary-button" type="submit" disabled>Translate quotations</button>
+        <p class="section-note">Peer Preflight first checks the Lingo Bridge address. After you approve, the translation runs in this browser on your selected model: your model provider receives the quoted sentences and the language name, using your key.</p>
+      </form>
+      <p id="translation-status" class="status" role="status"></p>
+      <div id="translation-result" hidden>
+        <h3>Unverified translation by <span id="translation-name"></span> · <span id="translated-language"></span></h3>
+        <p class="section-note">Original source licenses continue to apply, including CC-BY-SA 2.5 for MDN passages.</p>
+        <ol id="translation-rows" class="answer-rows"></ol>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ledger-title">
+      <header class="panel-header"><h2 id="ledger-title">Data sent</h2></header>
+      <p id="ledger-empty">No peer calls sent from this tab.</p>
+      <p class="section-note">This tab lists fields dispatched to peers, including target URLs sent to <span id="ledger-checker"></span>.</p>
+      <ul id="ledger-entries" class="ledger"></ul>
+    </section>
+
+    <section class="panel add-network" aria-labelledby="template-title">
+      <header class="panel-header"><h2 id="template-title">Add your docs as a network</h2></header>
+      <div class="template-grid">
+        <div class="template-card">
+          <div class="template-header">
+            <h3>agent-manifest.json</h3>
+            <button id="copy-button" class="secondary-button" type="button">Copy template</button>
+          </div>
+          <pre id="manifest-pre" class="manifest-pre"><code id="manifest-template"></code></pre>
+          <button id="manifest-toggle" class="secondary-button manifest-toggle" type="button" aria-expanded="false" aria-controls="manifest-pre">Show full manifest</button>
+          <p id="copy-status" class="status" role="status"></p>
+        </div>
+        <div class="template-card">
+          <div class="template-header"><h3>Callable URL</h3></div>
+          <p>Publish a manifest beside your network files. Example URL from a copy in this project:</p>
+          <code id="callable-url"></code>
+          <p>Your own URL is the folder that holds your agent-manifest.json plus your network name (<code id="template-network"></code>). Use http only for a local test; a public site needs https.</p>
+          <p>Each excerpt needs a section URL, search keywords and a SHA-256 digest. Its copy needs a version, commit, copy date, license and attribution.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Conversation</h2>
+      <p>Ask a follow-up about the copied sections.</p>
+      <p class="assistant-note">Your words and the data this conversation reads from the page are sent to the model provider you select.</p>
+      <p id="assistant-status" role="status">Connecting the conversation. Ask works independently above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="copies-title">
+      <header class="panel-header"><h2 id="copies-title">Public document copies</h2></header>
+      <p>This site's publisher also hosts all three copies. The documents come from separate projects. The publisher is independent of those projects and their document owners.</p>
+      <ul id="copy-sites"></ul>
+    </section>
+
+    <details class="panel glossary" id="glossary" open>
+      <summary><h2>Words used here</h2><span class="chevron" aria-hidden="true"></span></summary>
+      <dl>
+        <div><dt>Documentation network</dt><dd>A set of tools for reading sections of a public document copy.</dd></div>
+        <div><dt>MCP</dt><dd>A protocol for calling tools and reading data.</dd></div>
+        <div><dt>Origin</dt><dd>The scheme, host and port of a URL.</dd></div>
+        <div><dt>CORS</dt><dd>Browser rules for reading responses across origins.</dd></div>
+        <div><dt>Peer Preflight</dt><dd>A public inspector that checks a site's public files before this page contacts it.</dd></div>
+        <div><dt>Browser preflight</dt><dd>A browser check that can precede an actual cross-origin request.</dd></div>
+        <div><dt>Manifest</dt><dd>A JSON index of published agent networks.</dd></div>
+      </dl>
+    </details>
+  </main>
+
+
+  <template id="answer-row-template">
+    <li class="answer-row">
+      <p class="answer-sentence"></p>
+      <span class="no-source" hidden></span>
+      <details class="citation">
+        <summary>
+          <span class="source-mark" aria-hidden="true"></span>
+          <span class="citation-text"><span class="citation-title"></span><span class="attribution"></span></span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="sample-summary">
+          <p class="excerpt"></p>
+          <p class="origin"></p>
+          <p class="version"></p>
+          <button class="secondary-button preview" type="button">Preview section URL</button>
+          <p class="destination" role="status"></p>
+          <small class="digest"></small>
+        </div>
+      </details>
+    </li>
+  </template>
+
+  <template id="path-step-template">
+    <li class="path-step">
+      <article class="path-card">
+        <div class="path-card-header">
+          <span class="source-mark" aria-hidden="true" hidden></span>
+          <h3></h3>
+        </div>
+        <p class="returned-section"></p>
+        <p class="path-result"></p>
+        <p class="sample-host"></p>
+        <p class="call-arguments"></p>
+        <p class="path-built" hidden></p>
+        <p class="preflight-result"></p>
+        <p class="path-reason"></p>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

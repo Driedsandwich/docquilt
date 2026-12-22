@@ -1,0 +1,82 @@
+{
+  "mark": "AGW",
+  "document": "Worldwide Agentic Web MVP specification",
+  "version": "MVP Profile 0.3 / tag 0.2.2",
+  "commit": "3130406592209a6bd8116d10abedbbd9578fbe98",
+  "attribution": "cognizant-ai-labs/agentic-web 0.2.2",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "copiedAt": "2026-12-03",
+  "pages": {
+    "spec": {
+      "title": "Worldwide Agentic Web MVP specification",
+      "file": "worldwide_agentic_web_mvp_spec.md",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md"
+    }
+  },
+  "sections": [
+    {
+      "id": "agw-peer-execution",
+      "title": "\u00a73.2 Protocol for Loading a Peer Agent Site",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#32-protocol-for-loading-a-peer-agent-site",
+      "keywords": "caller browser partner network router model credential",
+      "excerpt": "The caller instantiates the peer network in the caller\u2019s runtime. The peer uses the caller\u2019s\n   active LLM router, model policy, and execution limits. When a user key is active, it is sent only to that router and\n   never to the peer site.",
+      "sha256": "2832807a9fe9fbd4c6d6fd2cb9cb770a1a6d98d7b0de0c15f4df6147f8bc2f0a"
+    },
+    {
+      "id": "agw-peer-consent",
+      "title": "\u00a73.2 Protocol for Loading a Peer Agent Site",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#32-protocol-for-loading-a-peer-agent-site",
+      "keywords": "consent approval third-party contact",
+      "excerpt": "An interactive runtime MUST provide a consent mechanism governing contact with third-party origins. By\n   default, it MUST identify the external origin and purpose of the contact and obtain the user\u2019s approval before each\n   contact.",
+      "sha256": "438b33dceda1a74c636ef00b76af0f6d06d33371bf88362c76f2d386192b4d7b"
+    },
+    {
+      "id": "agw-peer-resolution",
+      "title": "\u00a73.2 Protocol for Loading a Peer Agent Site",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#32-protocol-for-loading-a-peer-agent-site",
+      "keywords": "peer manifest exact name discovery network url",
+      "excerpt": "An external-network URL identifies a site base and a requested network name. The\n   runtime retrieves the site\u2019s static `agent-manifest.json` and selects the entry whose name exactly matches the\n   requested network. If no exact match exists, it MUST fail rather than select another published network.",
+      "sha256": "de7e26fc5fae813dd94a4881777d83b90bf5e8fb96c0d37a331a7e47f84059d8"
+    },
+    {
+      "id": "agw-peer-links",
+      "title": "\u00a73.3 Minimum Public Files",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#33-minimum-public-files",
+      "keywords": "links manifest static public https loopback",
+      "excerpt": "Only public agent artifacts require cross-origin access. Action modules, authentication endpoints, and business\noperations remain on their owning origin and retain their normal browser security policies. Production deployments MUST\nuse HTTPS; loopback HTTP is acceptable for local development.",
+      "sha256": "286a1b7756c5433242039e6a9a0a3f37e83ee3bc32a4072414cbd38460e4ad47"
+    },
+    {
+      "id": "agw-artifact-cors",
+      "title": "\u00a73.4 Browser Origin Requirements",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#34-browser-origin-requirements",
+      "keywords": "cors public files cross-origin credentials artifact",
+      "excerpt": "When a browser retrieves a public agent artifact from another origin, the publishing origin MUST permit that retrieval\nthrough standard browser cross-origin controls. Public artifact requests MUST NOT include the caller\u2019s private\ncredentials.",
+      "sha256": "259f8b2d718f0074b8b37e70166fbd8133c253cde7c64f63354cd7ec06f9485a"
+    },
+    {
+      "id": "agw-mcp-cors",
+      "title": "\u00a73.4 Browser Origin Requirements",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#34-browser-origin-requirements",
+      "keywords": "cors browser mcp endpoint preflight caller origin headers methods allow",
+      "excerpt": "Direct browser access to a cross-origin MCP server requires that server, or an authorized proxy, to permit the required\norigins, methods, and headers.",
+      "sha256": "61e1b5c51bf128165b82b8f3c3364bb378ef7652ba7ef58b5486b0620f3991f5"
+    },
+    {
+      "id": "agw-destination-consent",
+      "title": "\u00a75 Cross Cutting Security and Privacy Requirements",
+      "page": "spec",
+      "url": "https://github.com/cognizant-ai-labs/agentic-web/blob/0.2.2/docs/worldwide_agentic_web_mvp_spec.md#5-cross-cutting-security-and-privacy-requirements",
+      "keywords": "consent explicit origin redirect destination privacy",
+      "excerpt": "Before an unauthorized third-party contact, the consent mechanism MUST identify the\n    destination origin and the nature of the intended request. A redirect to a different origin MUST be treated as a new\n    destination and evaluated under the same consent policy.",
+      "sha256": "67acfdc892779a5d146949a2d82acf6361a3cc659dc497ffd504b5e24cb6a4ca"
+    }
+  ]
+}

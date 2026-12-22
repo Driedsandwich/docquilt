@@ -1,0 +1,12 @@
+:root { font: 1rem/1.6 system-ui, sans-serif; color: #25202a; background: #e4e5e6; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 56rem); margin: 2rem auto; }
+header, article, footer { padding: 1.25rem; background: #f9fafb; border: 1px solid #77716f; border-radius: .55rem; margin-block: 1rem; }
+h1, h2, h3, p { margin-block: .3rem .65rem; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.7rem); line-height: 1.1; }
+.eyebrow { font-size: .85rem; font-weight: 700; }
+a { color: #3f266c; }
+:focus-visible { outline: 2px solid #51318b; outline-offset: 3px; }
+blockquote { white-space: pre-wrap; margin-inline: 0; padding-inline-start: .85rem; border-inline-start: 3px solid #6b538b; }
+p, small, blockquote { overflow-wrap: anywhere; }
+small { color: #4c444c; }

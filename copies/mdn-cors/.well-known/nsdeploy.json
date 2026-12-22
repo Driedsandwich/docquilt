@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cors_guide_copy",
+      "front_man": "cors_guide_copy",
+      "aliases": [
+        "cors_guide_copy"
+      ],
+      "url": "cors_guide_copy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

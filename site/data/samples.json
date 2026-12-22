@@ -1,0 +1,31 @@
+{
+  "questions": [
+    {
+      "id": "partner-call",
+      "prompt": "A partner network runs in my visitor's browser. What does my MCP endpoint need so that the partner can call it?",
+      "sections": {
+        "agentic-web-spec": "agw-mcp-cors",
+        "mdn-cors": "cors-allow-origin",
+        "mcp-transports": "mcp-post"
+      }
+    },
+    {
+      "id": "caller-origin",
+      "prompt": "Which origin should my server allow when a partner network runs in a visitor's browser?",
+      "sections": {
+        "agentic-web-spec": "agw-peer-execution",
+        "mdn-cors": "cors-allow-origin",
+        "mcp-transports": "mcp-origin"
+      }
+    },
+    {
+      "id": "preflight",
+      "prompt": "How does a browser preflight fit into a call to my MCP endpoint?",
+      "sections": {
+        "mdn-cors": "cors-preflight",
+        "agentic-web-spec": "agw-mcp-cors",
+        "mcp-transports": "mcp-version"
+      }
+    }
+  ]
+}
