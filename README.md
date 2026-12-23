@@ -156,3 +156,7 @@ The answer site and the inspector currently share a hosting origin. They share t
 ## Limits
 
 The three copies cover a small part of their source documents and can become outdated. The answer is limited to sections returned by the lookup. A citation match verifies that the text came from a returned section. Judging its relevance to a real deployment still requires reading the original context. The static sites expose browser action bridges. The optional public MCP facade is unavailable. On the public site, a run in Chrome with no key read all three copies after consent and returned five quoted sentences. Human usability testing has not been done.
+
+## License
+
+Project code is [Apache-2.0](LICENSE). The agent network runs in the page on the challenge organizer's browser runtime, release 0.2.3, copied unchanged with its [license](runtime/LICENSE.txt). The organizer's scripts and templates are also unchanged copies; their [source](vendor/agentify-website/SOURCE.md) and [license](vendor/agentify-website/LICENSE) are in the same folder. The document excerpts keep their own licenses, shown with each quotation.
