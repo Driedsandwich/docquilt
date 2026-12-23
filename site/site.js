@@ -25,7 +25,7 @@ export class AssistantMount {
       const greeting = document.querySelector("#ns-msgs .ns-msg.bot");
       if (greeting && !needsKey) greeting.textContent = AssistantMount.GREETING;
     } catch {
-      status.textContent = "The conversation could not load. You can still use Ask above.";
+      status.textContent = "The conversation could not load. Reload the page to try again. You can still use Ask above.";
     }
   }
 
